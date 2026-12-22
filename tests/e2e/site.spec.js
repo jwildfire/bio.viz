@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { sep } from 'node:path';
 import { test, expect } from '@playwright/test';
 import { captureEvidence } from './evidence.js';
 
@@ -856,5 +857,86 @@ test.describe('styles and header', () => {
     await captureEvidence(page.locator('.site-header'), 'CORE-SITE-021', 'the-header-on-a-phone', {
       module: 'core'
     });
+  });
+});
+
+test.describe('link-share picture and tags', () => {
+  // Every page the build wrote, found by walking _site/, so a page added later
+  // is held too.
+  const siteDir = new URL('../../_site/', import.meta.url);
+  const builtPages = () =>
+    readdirSync(siteDir, { recursive: true })
+      .filter((name) => name.endsWith('.html'))
+      .map((name) => name.split(sep).join('/'))
+      .sort();
+  // The content of every meta tag in a page's head, by its property or name.
+  const metaTags = (html) => {
+    const head = html.slice(0, html.indexOf('</head>'));
+    const tags = {};
+    for (const [tag] of head.matchAll(/<meta\b[^>]*>/g)) {
+      const key = /\b(?:property|name)="([^"]+)"/.exec(tag);
+      const content = /\bcontent="([^"]*)"/.exec(tag);
+      if (key && content) tags[key[1]] = content[1];
+    }
+    return tags;
+  };
+  const LIVE = 'https://jwildfire.github.io/bio.viz/';
+
+  test('CORE-SITE-025: the built site publishes the picture at its root, a PNG of exactly 1200 by 630 pixels under 1 MB (#147)', async ({
+    page
+  }) => {
+    const response = await page.request.get('/_site/share.png');
+    expect(response.status()).toBe(200);
+    const bytes = await response.body();
+    expect([...bytes.subarray(0, 8)]).toEqual([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    expect(bytes.subarray(12, 16).toString('ascii')).toBe('IHDR');
+    expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1200, 630]);
+    expect(bytes.length).toBeLessThan(1024 * 1024);
+    expect(bytes.equals(readFileSync(new URL('../../site/share.png', import.meta.url)))).toBe(true);
+  });
+
+  test('CORE-SITE-026: every page the build wrote carries every link-share tag, with its own title, description and live address and the picture’s absolute address (#147)', async ({
+    page
+  }) => {
+    const pages = builtPages();
+    expect(pages).toEqual([...EVERY_PAGE].sort());
+    for (const file of pages) {
+      const tags = metaTags(readFileSync(new URL(file, siteDir), 'utf8'));
+      expect(Object.keys(tags), file).toEqual(
+        expect.arrayContaining([
+          'description',
+          'og:type',
+          'og:site_name',
+          'og:title',
+          'og:description',
+          'og:url',
+          'og:image',
+          'og:image:width',
+          'og:image:height',
+          'og:image:alt',
+          'twitter:card'
+        ])
+      );
+      expect(tags['og:type'], file).toBe('website');
+      expect(tags['og:site_name'], file).toBe('bio.viz');
+      expect(tags['og:description'], file).toBe(tags.description);
+      expect(tags.description.length, file).toBeGreaterThan(20);
+      expect(tags['og:url'], file).toBe(LIVE + file.replace(/(^|\/)index\.html$/, '$1'));
+      expect(tags['og:image'], file).toBe(`${LIVE}share.png`);
+      expect(tags['og:image'], file).toMatch(/^https:\/\/.*share\.png$/);
+      expect(tags['og:image:width'], file).toBe('1200');
+      expect(tags['og:image:height'], file).toBe('630');
+      expect(tags['og:image:alt'].length, file).toBeGreaterThan(20);
+      expect(tags['twitter:card'], file).toBe('summary_large_image');
+    }
+    // As a browser reads them: the page's own title is its og:title.
+    await blockR(page);
+    for (const file of KINDS) {
+      await page.goto(`/_site/${file}`);
+      const title = await page.title();
+      expect(await page.locator('meta[property="og:title"]').getAttribute('content'), file).toBe(
+        title
+      );
+    }
   });
 });

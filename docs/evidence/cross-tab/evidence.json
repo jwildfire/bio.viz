@@ -1,16 +1,13 @@
 {
   "module": "cross-tab",
-  "generatedAt": "2026-11-27T04:11:50.597Z",
+  "generatedAt": "2026-12-22T03:09:39.872Z",
   "environment": {
-    "os": "linux 7.0.0-1020-azure",
-    "node": "v22.23.5",
+    "os": "darwin 25.4.0",
+    "node": "v26.13.1",
     "playwright": "1.61.1",
     "chromium": "149.0.7827.55"
   },
-  "run": {
-    "id": "45938468820",
-    "url": "https://github.com/jwildfire/bio.viz/actions/runs/45938468820"
-  },
+  "run": null,
   "records": [
     {
       "test": "CORE-SITE-001: the home page names the library and its version, and shows the version its bundle reports (#1)",
@@ -170,6 +167,22 @@
       "status": "pass",
       "requirementIds": ["CORE-SITE-024"],
       "issueRefs": [96],
+      "screenshots": []
+    },
+    {
+      "test": "CORE-SITE-025: the built site publishes the picture at its root, a PNG of exactly 1200 by 630 pixels under 1 MB (#147)",
+      "suite": "browser",
+      "status": "pass",
+      "requirementIds": ["CORE-SITE-025"],
+      "issueRefs": [147],
+      "screenshots": []
+    },
+    {
+      "test": "CORE-SITE-026: every page the build wrote carries every link-share tag, with its own title, description and live address and the picture’s absolute address (#147)",
+      "suite": "browser",
+      "status": "pass",
+      "requirementIds": ["CORE-SITE-026"],
+      "issueRefs": [147],
       "screenshots": []
     },
     {
@@ -874,6 +887,38 @@
       "status": "pass",
       "requirementIds": [],
       "issueRefs": [9],
+      "screenshots": []
+    },
+    {
+      "test": "link-share picture CORE-SITE-025: the committed picture is a PNG of exactly 1200 by 630 pixels and under 1 MB (#147)",
+      "suite": "unit",
+      "status": "pass",
+      "requirementIds": ["CORE-SITE-025"],
+      "issueRefs": [147],
+      "screenshots": []
+    },
+    {
+      "test": "link-share picture CORE-SITE-025: the picture is made by a script, `npm run share-image`, that fetches nothing from another host (#147)",
+      "suite": "unit",
+      "status": "pass",
+      "requirementIds": ["CORE-SITE-025"],
+      "issueRefs": [147],
+      "screenshots": []
+    },
+    {
+      "test": "link-share picture CORE-SITE-026: a page’s address is under the live site, a folder’s for an index page, and the picture’s ends in share.png (#147)",
+      "suite": "unit",
+      "status": "pass",
+      "requirementIds": ["CORE-SITE-026"],
+      "issueRefs": [147],
+      "screenshots": []
+    },
+    {
+      "test": "link-share picture CORE-SITE-026: the page shell gives a page every link-share tag, with its own title, description and address and the picture’s absolute address (#147)",
+      "suite": "unit",
+      "status": "pass",
+      "requirementIds": ["CORE-SITE-026"],
+      "issueRefs": [147],
       "screenshots": []
     },
     {
