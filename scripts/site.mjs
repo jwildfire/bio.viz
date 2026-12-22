@@ -44,6 +44,7 @@ import {
   renderGallery,
   renderHome,
   renderShell,
+  SHARE_IMAGE,
   summarizeModule,
   validateEvidenceScreenshots,
   validateRegistry,
@@ -104,7 +105,16 @@ if (!stylesProblems.length) {
 }
 copyFileSync(path.join(rootDir, 'site/site.css'), path.join(siteDir, 'site.css'));
 
-// Every page's header lists the published charts under Gallery.
+// The picture a chat or a post shows for a link to any page (#147), made by
+// `npm run share-image` and committed; every page's head names it by its live
+// address. The script that makes it captures a chart from this site, so the
+// site builds without it; the unit and browser tests fail when it is missing.
+const shareImage = path.join(rootDir, 'site', SHARE_IMAGE);
+if (existsSync(shareImage)) copyFileSync(shareImage, path.join(siteDir, SHARE_IMAGE));
+else console.warn(`⚠ site/${SHARE_IMAGE} is missing: run \`npm run share-image\` and commit it.`);
+
+// Every page's header lists the published charts under Gallery. `page` in the
+// options is the page's path under _site/, for its live address.
 const page = (options) =>
   renderShell({ shell, version, build, modules: config.modules, ...options });
 
@@ -132,6 +142,7 @@ for (const { module } of config.modules) {
 writeFileSync(
   path.join(siteDir, 'index.html'),
   page({
+    page: 'index.html',
     title: 'bio.viz — biomarker charts with every test computed by R',
     description:
       `bio.viz ${version}: charts for comparing groups and relating variables in biomarker ` +
@@ -155,6 +166,7 @@ for (const file of readdirSync(path.join(checkSource, 'data')).filter((f) => f.e
 writeFileSync(
   path.join(checkDir, 'index.html'),
   page({
+    page: 'r-check/index.html',
     title: 'R check · bio.viz',
     description:
       'Two real tests run through R in the browser and compared with desktop R, with the ' +
@@ -265,6 +277,7 @@ mkdirSync(path.join(siteDir, 'gallery'), { recursive: true });
 writeFileSync(
   path.join(siteDir, 'gallery/index.html'),
   page({
+    page: 'gallery/index.html',
     title: 'Gallery · bio.viz',
     description:
       'The charts in bio.viz, each with the tests that prove it and the reference for calling ' +
@@ -308,6 +321,7 @@ for (const entry of modules) {
       writeFileSync(
         path.join(moduleDir, 'index.html'),
         page({
+          page: `${module}/index.html`,
           title: `${entry.title}: live demo · bio.viz`,
           description: `The bio.viz ${entry.title} chart, live, on the synthetic study: ${entry.blurb}`,
           content: renderDemoPage({ entry, version, study, kit, statistics }),
@@ -347,6 +361,7 @@ for (const entry of modules) {
     writeFileSync(
       path.join(moduleDir, 'evidence.html'),
       page({
+        page: `${module}/evidence.html`,
         title: `${entry.title}: test evidence · bio.viz`,
         description:
           `Every requirement of the bio.viz ${entry.title} module, the tests named for it and ` +
@@ -392,6 +407,7 @@ for (const entry of modules) {
   writeFileSync(
     path.join(moduleDir, 'api.html'),
     page({
+      page: `${module}/api.html`,
       title: `${entry.title}: API reference · bio.viz`,
       description:
         `The interface of the bio.viz ${entry.title} module: what it exports, what each call ` +

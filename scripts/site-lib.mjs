@@ -57,10 +57,25 @@ export function renderGalleryNav(modules = [], root = '') {
   );
 }
 
+// The site's live address, and its link-share picture there (#147). A chat or a
+// post reads a link's picture and address only as absolute URLs, so these two,
+// unlike every link between pages, are not relative.
+export const SITE_URL = 'https://jwildfire.github.io/bio.viz/';
+export const SHARE_IMAGE = 'share.png';
+export const SHARE_IMAGE_URL = `${SITE_URL}${SHARE_IMAGE}`;
+
+// A page's live address, from its path under _site/: a folder's index.html is
+// the folder's address, as a reader types it.
+export function pageUrl(page = 'index.html') {
+  return SITE_URL + page.replace(/(^|\/)index\.html$/, '$1');
+}
+
 // Shared shell: replaces {{title}}, {{description}}, {{version}}, {{build}},
-// {{galleryNav}}, {{root}} and {{content}}. {{root}} prefixes shell-level links
-// so one shell serves pages at any depth; {{galleryNav}} is the header's
-// Gallery entry, built from the registry's modules.
+// {{galleryNav}}, {{root}}, {{url}}, {{shareImage}} and {{content}}. {{root}}
+// prefixes shell-level links so one shell serves pages at any depth;
+// {{galleryNav}} is the header's Gallery entry, built from the registry's
+// modules; {{url}} is the page's live address, from `page`, its path under
+// _site/, for the link-share tags.
 export function renderShell({
   shell,
   title,
@@ -69,11 +84,14 @@ export function renderShell({
   version = '',
   description = '',
   build = '',
-  modules = []
+  modules = [],
+  page = 'index.html'
 }) {
   return shell
     .replaceAll('{{title}}', escapeHtml(title))
     .replaceAll('{{description}}', escapeHtml(description))
+    .replaceAll('{{url}}', escapeHtml(pageUrl(page)))
+    .replaceAll('{{shareImage}}', escapeHtml(SHARE_IMAGE_URL))
     .replaceAll('{{version}}', escapeHtml(version))
     .replaceAll('{{build}}', build)
     .replaceAll('{{galleryNav}}', renderGalleryNav(modules, root))

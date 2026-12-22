@@ -7,7 +7,9 @@ release-candidate pull request (dev -> main) merges and is tagged.
 
 # bio.viz v0.4.1.9000 (Upcoming)
 
-_Nothing merged yet._
+## What's new
+
+- **A link to the site shows a picture.** Pasted into a chat or a post, a link to any page of the site now shows the page's title and description beside a card of bio.viz's mark and the group comparison's trend tiles, made by `npm run share-image`. [#147](https://github.com/jwildfire/bio.viz/issues/147)
 
 # bio.viz v0.4.1
 
