@@ -1,13 +1,16 @@
 {
   "module": "association-scatter",
-  "generatedAt": "2026-12-22T03:09:39.872Z",
+  "generatedAt": "2026-12-22T03:22:46.265Z",
   "environment": {
-    "os": "darwin 25.4.0",
-    "node": "v26.13.1",
+    "os": "linux 7.0.0-1024-azure",
+    "node": "v22.24.0",
     "playwright": "1.61.1",
     "chromium": "149.0.7827.55"
   },
-  "run": null,
+  "run": {
+    "id": "50962448953",
+    "url": "https://github.com/jwildfire/bio.viz/actions/runs/50962448953"
+  },
   "records": [
     {
       "test": "AS-BRUSH-001: dragging across the points lists the participants of the region, the others fade, and the statistics stay those of every participant drawn (#26)",
