@@ -1,15 +1,15 @@
 {
   "module": "biomarker-screen",
-  "generatedAt": "2026-12-22T03:22:46.265Z",
+  "generatedAt": "2026-12-23T02:30:34.139Z",
   "environment": {
-    "os": "linux 7.0.0-1024-azure",
+    "os": "linux 7.0.0-1021-aws",
     "node": "v22.24.0",
     "playwright": "1.61.1",
     "chromium": "149.0.7827.55"
   },
   "run": {
-    "id": "50962448953",
-    "url": "https://github.com/jwildfire/bio.viz/actions/runs/50962448953"
+    "id": "51228546676",
+    "url": "https://github.com/jwildfire/bio.viz/actions/runs/51228546676"
   },
   "records": [
     {
