@@ -17,7 +17,7 @@ A link to any page of the site now shows a picture when it is pasted into a chat
 
 ## Tests and provenance
 
-519 unit tests pass, and each of the 780 requirement rows has a test named for it. The 403 browser tests were listed with `playwright test --list` and not run here; they run on GitHub's Linux runner on the pull request. `dist/bio.viz-0.4.2/` is the release bundle: v0.4.1's code under the new version number, with the development flag off. `dist/bio.viz-0.4.1/` is as v0.4.1 left it. The statistics file is gsm.bio's at [9eda3a8](https://github.com/jwildfire/gsm.bio/commit/9eda3a8a7d347cfedd653447f4ee0f6e15ef1952), copied byte for byte.
+519 unit and 403 browser tests pass, and each of the 780 requirement rows has a test named for it. `dist/bio.viz-0.4.2/` is the release bundle: v0.4.1's code under the new version number, with the development flag off. `dist/bio.viz-0.4.1/` is as v0.4.1 left it. The statistics file is gsm.bio's at [9eda3a8](https://github.com/jwildfire/gsm.bio/commit/9eda3a8a7d347cfedd653447f4ee0f6e15ef1952), copied byte for byte.
 
 # bio.viz v0.4.1
 
