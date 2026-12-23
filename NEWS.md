@@ -5,7 +5,11 @@ what a user can now do; the GitHub release publishes from the section here when 
 release-candidate pull request (dev -> main) merges and is tagged.
 -->
 
-# bio.viz v0.4.2 (Upcoming)
+# bio.viz v0.4.2.9000 (Upcoming)
+
+_Nothing merged yet._
+
+# bio.viz v0.4.2
 
 **See it move:** the [annotated v0.4.2 demo](https://jwildfire.github.io/obot.roadmap/reports/bio-viz-v0.4.2-demo/) shows the picture, the tags behind it and how to try it.
 
