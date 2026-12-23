@@ -5,6 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="The interface of the bio.viz Association scatter module: what it exports, what each call takes and what it answers." />
     <title>Association scatter: API reference · bio.viz</title>
+    <!-- What a chat or a post shows for a link to this page (#147): the page's
+         own title, description and address, and the site's one picture. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="bio.viz" />
+    <meta property="og:title" content="Association scatter: API reference · bio.viz" />
+    <meta property="og:description" content="The interface of the bio.viz Association scatter module: what it exports, what each call takes and what it answers." />
+    <meta property="og:url" content="https://jwildfire.github.io/bio.viz/association-scatter/api.html" />
+    <meta property="og:image" content="https://jwildfire.github.io/bio.viz/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="bio.viz: biomarker charts with every test computed by R, beside a trend tile per biomarker from its live demo."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23271810'/%3E%3Ccircle cx='4.5' cy='10.5' r='1.6' fill='%23f97316'/%3E%3Ccircle cx='8' cy='6.5' r='1.6' fill='%23fb923c'/%3E%3Ccircle cx='11.5' cy='4' r='1.6' fill='%23f97316'/%3E%3C/svg%3E"
@@ -18,7 +33,7 @@
     <header class="site-header">
       <a class="site-name" href="../index.html">
         bio.viz
-        <span class="site-version">v0.4.1</span>
+        <span class="site-version">v0.4.2</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
         <div class="nav-group"><a href="../gallery/index.html">Gallery</a><button type="button" class="nav-disclosure" aria-expanded="false" aria-controls="gallery-menu" aria-label="Show charts"><span class="nav-caret" aria-hidden="true"></span></button><ul id="gallery-menu" class="nav-menu"><li><a href="../group-comparison/index.html">Group comparison</a></li><li><a href="../association-scatter/index.html">Association scatter</a></li><li><a href="../correlation-matrix/index.html">Correlation matrix</a></li><li><a href="../biomarker-screen/index.html">Biomarker screen</a></li><li><a href="../cross-tab/index.html">Cross-tabulation</a></li><li><a href="../stratified-survival/index.html">Stratified survival</a></li></ul></div>
@@ -66,7 +81,7 @@
 <h2 id="at-a-glance">At a glance</h2>
 <pre><code class="language-html">&lt;div id=&quot;chart&quot;&gt;&lt;/div&gt;
 &lt;script src=&quot;vendor/safety.viz/safety.viz.js&quot;&gt;&lt;/script&gt;
-&lt;script src=&quot;dist/bio.viz-0.4.1/bio.viz.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;dist/bio.viz-0.4.2/bio.viz.js&quot;&gt;&lt;/script&gt;
 &lt;script&gt;
   const chart = BioViz.associationScatter(&#39;#chart&#39;, {
     x: { measure: &#39;TNF-alpha&#39;, visit: &#39;Baseline&#39; },
@@ -413,9 +428,9 @@ lStored &lt;- c(lKey, list(value = do.call(lKey$name, c(list(dfRows), lKey$args)
 </main>
     <footer class="site-footer">
       <p>
-        bio.viz v0.4.1 — biomarker charts on the
+        bio.viz v0.4.2 — biomarker charts on the
         <a href="https://jwildfire.github.io/safety.viz/">safety.viz</a> stack, with every
-        statistical test computed by R. Built from commit <a href="https://github.com/jwildfire/bio.viz/commit/d53e1a35da33f2402893f8268b3962f695740839"><code>d53e1a3</code></a>.
+        statistical test computed by R. Built from commit <a href="https://github.com/jwildfire/bio.viz/commit/732816d8598ecd91d5b021324f84a84e7abdf35e"><code>732816d</code></a>.
       </p>
       <p>
         Built in the open — follow the
