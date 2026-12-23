@@ -5,7 +5,21 @@ what a user can now do; the GitHub release publishes from the section here when 
 release-candidate pull request (dev -> main) merges and is tagged.
 -->
 
-# bio.viz v0.4.1 (Upcoming)
+# bio.viz v0.4.2 (Upcoming)
+
+**See it move:** the [annotated v0.4.2 demo](https://jwildfire.github.io/obot.roadmap/reports/bio-viz-v0.4.2-demo/) shows the picture, the tags behind it and how to try it.
+
+A link to any page of the site now shows a picture when it is pasted into a chat or a post. No chart, setting or number changed: a page written for v0.4.1 loads and draws as it did, and one that moves to the 0.4.2 bundle differs only in the version it names.
+
+## What's new
+
+- **A link to the site shows a picture.** Pasted into a chat or a post, a link to any page of the site now shows the page's title and description beside a card of bio.viz's mark and the group comparison's trend tiles, made by `npm run share-image`. [#147](https://github.com/jwildfire/bio.viz/issues/147), PR [#148](https://github.com/jwildfire/bio.viz/pull/148)
+
+## Tests and provenance
+
+519 unit and 403 browser tests pass, and each of the 780 requirement rows has a test named for it. `dist/bio.viz-0.4.2/` is the release bundle: v0.4.1's code under the new version number, with the development flag off. `dist/bio.viz-0.4.1/` is as v0.4.1 left it. The statistics file is gsm.bio's at [9eda3a8](https://github.com/jwildfire/gsm.bio/commit/9eda3a8a7d347cfedd653447f4ee0f6e15ef1952), copied byte for byte.
+
+# bio.viz v0.4.1
 
 **See it move:** the [annotated v0.4.0 demo](https://jwildfire.github.io/obot.roadmap/reports/biomarker-v0.4-demo/) still describes every chart: this release changes the licence and nothing a chart draws.
 

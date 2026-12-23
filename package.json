@@ -1,6 +1,6 @@
 {
   "name": "bio.viz",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Chart.js charts for comparing groups and relating variables in biomarker data; every test computed by R.",
   "license": "Apache-2.0",
   "private": true,
@@ -13,6 +13,7 @@
     "build": "node scripts/build.mjs",
     "build:check-dist": "node scripts/check-dist-drift.mjs",
     "site": "node scripts/site.mjs",
+    "share-image": "node scripts/site.mjs && node scripts/share-image.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "r-check:measure": "R_CHECK_RECORD=1 playwright test r-connection",
