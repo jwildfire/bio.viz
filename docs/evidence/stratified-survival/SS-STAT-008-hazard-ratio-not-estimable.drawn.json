@@ -1,6 +1,6 @@
 {
   "versions": [
-    "bio.viz 0.4.2"
+    "bio.viz 0.4.2 with development changes"
   ],
-  "sha256": "b3d170e044b3209a6f7b51fa1b3d35c4cb378293a09e22f0e1bb261d99e710cd"
+  "sha256": "eccbda68cd9137695fb490a99dd4d8384ef07e479d374f403acb7aaa31a81eed"
 }
