@@ -36,7 +36,7 @@ const HEIGHT = 630;
 const CAPTURE_WIDTH = 640;
 const TILES = 9;
 
-// The site's own colours, as safety.viz's stylesheet names them
+// The site's own colors, as safety.viz's stylesheet names them
 // (site/vendor/safety.viz-site/site.css): the page's paper, its ink and rules,
 // the links' accent, the brighter accent the header's top edge is drawn in, and
 // the espresso of the header and the mark.
@@ -89,7 +89,7 @@ function serve(dir) {
   const server = createServer((request, response) => {
     const url = new URL(request.url, 'http://127.0.0.1');
     const file = path.join(dir, decodeURIComponent(url.pathname));
-    if (!file.startsWith(dir) || !existsSync(file) || !statSync(file).isFile()) {
+    if (!file.startsWith(dir + path.sep) || !existsSync(file) || !statSync(file).isFile()) {
       response.writeHead(404).end();
       return;
     }

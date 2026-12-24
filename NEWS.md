@@ -7,7 +7,9 @@ release-candidate pull request (dev -> main) merges and is tagged.
 
 # bio.viz v0.4.2.9000 (Upcoming)
 
-_Nothing merged yet._
+## What's new
+
+- **American spelling in two places:** "license" in the README's Status paragraph and "colors" in requirement CORE-SITE-025. The share picture's local server now serves only files inside the built site's folder. [#154](https://github.com/jwildfire/bio.viz/issues/154)
 
 # bio.viz v0.4.2
 
